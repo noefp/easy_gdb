@@ -6,6 +6,7 @@ if (!$multiple_blast_db) {
 
   if ($dh = opendir($blast_dbs_path)){
     
+    echo "<div class=\"col-sm-12 col-md-12 col-lg-12\">";
     echo "<div class=\"blast_attr form-group\">";
     echo  "<label for=\"blast_category\">Select Dataset</label>";
     echo  "<select class=\"form-control blast_box\" id=\"blast_category\" style=\"display:none; margin-bottom:10px\">";
@@ -34,6 +35,7 @@ if (!$multiple_blast_db) {
     echo  "<select class=\"form-control blast_box\" id=\"sel1\" name=\"blast_db\">";
     echo  "</select>";
 
+    echo   "</div>";
     echo   "</div>";
   }
 }

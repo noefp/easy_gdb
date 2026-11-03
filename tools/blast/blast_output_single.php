@@ -75,21 +75,51 @@
   $max_hits     = intval($max_hits);     // value forced to integer
   $blast_matrix = escapeshellarg($blast_matrix);
   $query_arg    = escapeshellarg($query);
-
+  $blast_db_arg = escapeshellarg($blast_db);
   $blast_cmd = "";
 
+
   if ($blast_prog == "blastn") {
-    if(file_exists($blast_db.".nhr"))
-    {$blast_cmd = "$query_arg  | $blast_prog -db $blast_db -dust $blast_filter -evalue $evalue $blast_task -num_descriptions $max_hits -num_alignments $max_hits -html -max_hsps 3";}
+      if (file_exists($blast_db . ".nhr")) {
+          $blast_cmd = "$query_arg | $blast_prog -db $blast_db_arg "
+              . "-dust $blast_filter -evalue $evalue $blast_task "
+              . "-num_descriptions $max_hits -num_alignments $max_hits "
+              . "-html -max_hsps 3";
+      }
   } elseif ($blast_prog == "tblastn") {
-    if(file_exists($blast_db.".nhr"))
-     {$blast_cmd = "$query_arg | $blast_prog -db $blast_db -seg $blast_filter -evalue $evalue $blast_task -num_descriptions $max_hits -num_alignments $max_hits -html -max_hsps 3";}
+      if (file_exists($blast_db . ".nhr")) {
+          $blast_cmd = "$query_arg | $blast_prog -db $blast_db_arg "
+              . "-seg $blast_filter -evalue $evalue $blast_task "
+              . "-num_descriptions $max_hits -num_alignments $max_hits "
+              . "-html -max_hsps 3";
+      }
   } elseif (in_array($blast_prog, ["blastp", "blastx", "tblastx"])) {
-    if(file_exists($blast_db.".phr"))
-      {$blast_cmd = "$query_arg | $blast_prog -db $blast_db -seg $blast_filter -evalue $evalue $blast_task -matrix $blast_matrix -num_descriptions $max_hits -num_alignments $max_hits -html";}
+      if (file_exists($blast_db . ".phr")) {
+          $blast_cmd = "$query_arg | $blast_prog -db $blast_db_arg "
+              . "-seg $blast_filter -evalue $evalue $blast_task "
+              . "-matrix $blast_matrix "
+              . "-num_descriptions $max_hits -num_alignments $max_hits -html";
+      }
   }
 
+ //  if ($blast_prog == "blastn") {
+ //    if(file_exists($blast_db.".nhr"))
+ //    {$blast_cmd = "$query_arg  | $blast_prog -db $blast_db_arg
+ // -dust $blast_filter -evalue $evalue $blast_task -num_descriptions $max_hits -num_alignments $max_hits -html -max_hsps 3";}
+ //  } elseif ($blast_prog == "tblastn") {
+ //    if(file_exists($blast_db.".nhr"))
+ //     {$blast_cmd = "$query_arg | $blast_prog -db $blast_db_arg
+ // -seg $blast_filter -evalue $evalue $blast_task -num_descriptions $max_hits -num_alignments $max_hits -html -max_hsps 3";}
+ //  } elseif (in_array($blast_prog, ["blastp", "blastx", "tblastx"])) {
+ //    if(file_exists($blast_db.".phr"))
+ //      {$blast_cmd = "$query_arg | $blast_prog -db $blast_db_arg
+ // -seg $blast_filter -evalue $evalue $blast_task -matrix $blast_matrix -num_descriptions $max_hits -num_alignments $max_hits -html";}
+ //  }
+
  $blast_res = ($blast_cmd != "") ? shell_exec('printf ' . $blast_cmd) : "";
+ // $blast_res = ($blast_cmd !== "")
+ //     ? shell_exec("printf '%s' " . $blast_cmd)
+ //     : "";
  $blast_res = ($blast_res != "") ? str_replace('<a name=', "<a id=", $blast_res) : "";
   
   
