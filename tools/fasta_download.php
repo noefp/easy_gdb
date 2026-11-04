@@ -21,7 +21,9 @@ $action = $multiple_blast_db ? 'blast/blastdbcmd_multiple.php' : 'blast/blastdbc
     </div>
     <br>
     <div class="form-group">
+      <div class="row">
       <?php include_once __DIR__ . '/blast/blast_dbs_select.php'; ?>
+      </div>
     </div>
     <?php if ($multiple_blast_db): ?>
       <input type="hidden" name="selected_dbs" id="selected_dbs" value="">

@@ -53,13 +53,35 @@ function egdb_catalog($directory) {
     }
     return $catalog;
 }
+// function egdb_database($value, $catalog) {
+//     $value = egdb_string($value);
+//     if ($value === '' || strlen($value) > 4096 || !isset($catalog[$value]) || $catalog[$value] === false) {
+//         throw new InvalidArgumentException('Unknown or ambiguous database selection.');
+//     }
+//     return $catalog[$value];
+// }
+
 function egdb_database($value, $catalog) {
     $value = egdb_string($value);
-    if ($value === '' || strlen($value) > 4096 || !isset($catalog[$value]) || $catalog[$value] === false) {
-        throw new InvalidArgumentException('Unknown or ambiguous database selection.');
+
+    if ($value === '' || strlen($value) > 4096) {
+        throw new InvalidArgumentException(
+            'Unknown or ambiguous database selection.'
+        );
     }
+
+    // Linux paths: normalize repeated separators before catalog lookup.
+    $value = preg_replace('~/+~', '/', $value);
+
+    if (!isset($catalog[$value]) || $catalog[$value] === false) {
+        throw new InvalidArgumentException(
+            'Unknown or ambiguous database selection.'
+        );
+    }
+
     return $catalog[$value];
 }
+
 function egdb_extract($binary, $ids, $database, $deadline, $maxBytes) {
     $out = tmpfile();
     $err = tmpfile();
