@@ -86,8 +86,10 @@
         }//if dir_counter
 
         elseif ($dir_counter === 0 && $data_counter === 1) {
-          echo "<div class=\"form-group\">";
+          echo "<div class=\"form-group\" style=\"display:none\">";
+          echo "<input type=\"checkbox\" class=\"form-check-input sample_checkbox\" name=\"sample_names[]\" value=\"$annotations_path/$dirs_and_files/$all_datasets[0]\" checked>Dataset: $all_datasets[0]";
           echo "</div>";
+          echo "<p>Dataset: $all_datasets[0]</p>";
         }
 
         else {
