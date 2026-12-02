@@ -1,5 +1,13 @@
 <!-- GERMPLASM PRINTED ON A MAP-->
 
+<!-- Load the map library with markers-->
+<link rel="stylesheet" href="/easy_gdb/js/leaflet/leaflet.css">
+<script src="/easy_gdb/js/leaflet/leaflet.js"></script>
+<link rel="stylesheet" href="/easy_gdb/js/leaflet/MarkerCluster.css">
+<link rel="stylesheet" href="/easy_gdb/js/leaflet/MarkerCluster.Default.css">
+<script src="/easy_gdb/js/leaflet/leaflet.markercluster.js"></script>
+
+
 <?php
   $rows = [];
 

@@ -1,9 +1,16 @@
-<!-- Load the map library-->
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
+<!-- Load the map library with markers-->
+<link rel="stylesheet" href="/easy_gdb/js/leaflet/leaflet.css">
+<script src="/easy_gdb/js/leaflet/leaflet.js"></script>
+<link rel="stylesheet" href="/easy_gdb/js/leaflet/MarkerCluster.css">
+<link rel="stylesheet" href="/easy_gdb/js/leaflet/MarkerCluster.Default.css">
+<script src="/easy_gdb/js/leaflet/leaflet.markercluster.js"></script>
+
+
+<!-- <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
 <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster/dist/MarkerCluster.css" />
 <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster/dist/MarkerCluster.Default.css" />
 <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
-<script src="https://unpkg.com/leaflet.markercluster/dist/leaflet.markercluster.js"></script>
+<script src="https://unpkg.com/leaflet.markercluster/dist/leaflet.markercluster.js"></script> -->
 
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
 
